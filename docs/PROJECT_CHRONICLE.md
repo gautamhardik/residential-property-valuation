@@ -1,14 +1,14 @@
 # Project Chronicle — Residential Property Valuation
 
-> **Last updated:** 2026-12-24 · **Status:** version 2.0.0, with the redesigned page, demo video and new README, in [pull request 1](https://github.com/gautamhardik/residential-property-valuation/pull/1) (its page shows the current checks); not merged · **Headline result:** holdout median error 8.7%, R² 0.907; unseen ZIPs 10.5% (version 1: 15.8%)
+> **Last updated:** 2026-12-24 · **Status:** version 2.0.0, with the redesigned page, demo video and new README, in [pull request 1](https://github.com/gautamhardik/residential-property-valuation/pull/1) live since 2026-12-24 (`b524b9d` on `main`) · **Headline result:** holdout median error 8.7%, R² 0.907; unseen ZIPs 10.5% (version 1: 15.8%)
 > **Upstream:** https://github.com/gautamhardik/residential-property-valuation, cloned at `1ec607d`
 
 ## 0. Briefing (read this first)
 - **Task:** estimate King County, WA sale prices (May 2014 – May 2015) with a range and an explanation, as a web page and API.
-- **Where we are:** version 1 was audited and rebuilt as 2.0.0 on branch `version-2`. Its checks and preview deployment pass. The public site still runs version 1. The page was then redesigned twice: first a dark animated theme with a low-poly 3D home, which the owner rejected (§9), then a light full-screen configurator with the home drawn as an architect's scale model. This second design is current, on local branch `redesign`, cut from `version-2`; that work was added to `version-2`, and so to pull request 1, on 2026-12-24. The model and API are unchanged by it.
+- **Where we are:** version 1 was audited and rebuilt as 2.0.0, with a redesigned page: a light full-screen configurator around a 3D scale model of the home. It is merged to `main` and live at https://propertyvaluationbyhardik.vercel.app. That address does not follow new releases by itself (§11).
 - **What the system is:** our validation, features, training and two serving stacks (Python, Node) around the XGBoost library; our page and 3D scene on the three.js library.
 - **Main strategic fact:** version 1's live model got a different `zip_freq` from the one it was evaluated with, and relied on ZIP price averages that fail in new areas.
-- **Next decision (owner):** merge (a push to `main` deploys); choose a licence; decide where the 140 MB archive should live.
+- **Next decision (owner):** add the public address to the Vercel project's domains; choose a licence; decide where the 140 MB archive should live.
 - **Do not break:** §8 rules 1–3 and 6.
 
 ## 1. Project Overview
@@ -19,7 +19,7 @@
 | Constraints | Vercel runs Node without Python, so the model is implemented twice |
 
 ## 2. Current State & Next Steps
-1. **[P0]** Review and merge pull request 1. *Done when:* `/api/health` on the live site returns `2.0.0`.
+1. **[P1]** Add `propertyvaluationbyhardik.vercel.app` to the Vercel project's domains, so that later releases move it. *Done when:* a new release changes the public site without a manual step.
 2. **[P1]** Check the redesigned page on a real phone, in Firefox and Safari, and with a screen reader (§11).
 3. **[P1]** Choose a licence and confirm the data may be redistributed.
 4. **[P2]** Move the large files in `research/` to a release or Git LFS.
@@ -104,7 +104,7 @@ An earlier entry gave 103,970 and 104,969 for B0 and B1. Those runs kept the 33-
 - A second reviewer found faults that the author's own tests were shaped to miss.
 
 ## 11. Known Issues & Uncertainties
-- Not live. Preview deployments of both `version-2` and `redesign` have been tested. CI runs on pull requests and `main` only.
+- **The public address is set by hand.** `propertyvaluationbyhardik.vercel.app` points at the build `propertyvaluationbyhardik-lkpzfr49k-hahardik` (`b524b9d`). After a release, move it with `vercel alias set <new build address> propertyvaluationbyhardik.vercel.app`, or fix it for good with §2, item 1. To go back to version 1: the same command with `propertyvaluationbyhardik-jz55fj3rc-hahardik.vercel.app`.
 - Redesign, smoothness: 61 frames per second over 2 s in a headless browser at 1360 × 850 on the development PC (2026-12-24). Slower computers and phones are not measured.
 - Redesign, not verified: Firefox, Safari, a real phone, and a real screen reader. Reduced motion, no WebGL, window widths from 320 to 2560 px, printing, and the Python server in a browser were checked on 2026-12-24.
 - The page now downloads about 750 KB of three.js (about 187 KB with gzip, measured with `gzip -9`).
@@ -121,6 +121,13 @@ An earlier entry gave 103,970 and 104,969 for B0 and B1. Those runs kept the 33-
 On Windows, background processes can be throttled heavily (seen here as 10–20× slower). That is the operating system, not the code.
 
 ## 13. Session Log (newest first)
+### S-2026-12-24b — Merge to main
+- **Intent:** merge pull request 1 and make version 2 public.
+- **Results:** merged as `b524b9d`; all 7 CI jobs pass on `main`. The production build answers correctly (page, 3D scene, metadata, README example price, 422 for a bad value, data files not served).
+- **Problem:** the public address still served version 1 after the merge, because it had been attached by hand to a build of 2026-08-16.
+- **Fix:** with the owner's approval, it was pointed at the new build (`vercel alias set`). The public site then passed the 16 browser checks, returned the README example price, and rejected a bad value with 422.
+- **Next:** §2, item 1. The merge also led Dependabot to open pull requests 2 to 10; none reviewed.
+
 ### S-2026-12-24 — Final audit and new README
 - **Intent:** one last complete audit, then a clear and attractive README.
 - **Audit:** all suites, linters and the lock file; a second reviewer read the redesign; browser tests of extreme homes, seven window sizes, reduced motion and no WebGL; Docker image built and the page tested inside it.
