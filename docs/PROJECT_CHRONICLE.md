@@ -105,7 +105,7 @@ An earlier entry gave 103,970 and 104,969 for B0 and B1. Those runs kept the 33-
 - A second reviewer found faults that the author's own tests were shaped to miss.
 
 ## 11. Known Issues & Uncertainties
-- Not live. Only a preview deployment has been tested, and only of the page before the redesign.
+- Not live. Preview deployments of both `version-2` and `redesign` have been tested. CI has not run on `redesign`, because it runs only on pull requests and `main`.
 - Redesign, smoothness: 61 frames per second over 2 s in a headless browser at 1360 × 850 on the development PC (2026-12-24). Slower computers and phones are not measured.
 - Redesign, not verified: Firefox, Safari, a real phone, and a real screen reader. Reduced motion, no WebGL, window widths from 320 to 2560 px, printing, and the Python server in a browser were checked on 2026-12-24.
 - The page now downloads about 750 KB of three.js (about 187 KB with gzip, measured with `gzip -9`).
@@ -129,7 +129,8 @@ On Windows, background processes can be throttled heavily (seen here as 10–20�
 - **Changes:** `~` `public/app.js`, `public/scene.js`, `public/index.html`, `public/styles.css`, `README.md` (rewritten), `Makefile`; `+` `docs/images/`, `docs/make_chart.py`; `-` `docs/screenshot.jpg`.
 - **Results:** 75 Python and 8 Node tests pass; `ruff` clean; 16 browser checks pass on the Node server and on the container, no page errors. README links checked; it was rendered in an approximation of GitHub's light and dark layouts, not on GitHub.
 - **Notes:** the README's CI badge shows `main`, which reads "failing" until version 2 is merged. The live link opens version 1 until then. The demo video was recorded before these fixes; the visible differences are slightly darker grey text and button spacing.
-- **Commit:** all of the redesign work, the video and this README were committed on `redesign` and pushed.
+- **Commit:** all of the redesign work, the video and this README were committed on `redesign` and pushed (`a064ece`). The first push was cut off by a connection reset; it worked over HTTP/1.1.
+- **Preview:** on the Vercel build of `a064ece` the 16 browser checks pass with no page errors, the README example returns the same price, and source, model and video files are not served. GitHub renders the README with all its images.
 - **Next:** §2.
 
 ### S-2026-12-23e — Narration and music for the demo video
