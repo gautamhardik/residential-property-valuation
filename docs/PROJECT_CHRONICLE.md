@@ -1,14 +1,14 @@
 # Project Chronicle — Residential Property Valuation
 
-> **Last updated:** 2026-12-24 · **Status:** version 2.0.0 in [pull request 1](https://github.com/gautamhardik/residential-property-valuation/pull/1), checks passing, not merged; page redesign with a live 3D home, demo video and new README on branch `redesign`, tested, pushed, no pull request yet · **Headline result:** holdout median error 8.7%, R² 0.907; unseen ZIPs 10.5% (version 1: 15.8%)
+> **Last updated:** 2026-12-24 · **Status:** version 2.0.0, with the redesigned page, demo video and new README, in [pull request 1](https://github.com/gautamhardik/residential-property-valuation/pull/1) (its page shows the current checks); not merged · **Headline result:** holdout median error 8.7%, R² 0.907; unseen ZIPs 10.5% (version 1: 15.8%)
 > **Upstream:** https://github.com/gautamhardik/residential-property-valuation, cloned at `1ec607d`
 
 ## 0. Briefing (read this first)
 - **Task:** estimate King County, WA sale prices (May 2014 – May 2015) with a range and an explanation, as a web page and API.
-- **Where we are:** version 1 was audited and rebuilt as 2.0.0 on branch `version-2`. Its checks and preview deployment pass. The public site still runs version 1. The page was then redesigned twice: first a dark animated theme with a low-poly 3D home, which the owner rejected (§9), then a light full-screen configurator with the home drawn as an architect's scale model. This second design is current, on local branch `redesign`, cut from `version-2`; that work is committed and pushed there (2026-12-24). The model and API are unchanged by it.
+- **Where we are:** version 1 was audited and rebuilt as 2.0.0 on branch `version-2`. Its checks and preview deployment pass. The public site still runs version 1. The page was then redesigned twice: first a dark animated theme with a low-poly 3D home, which the owner rejected (§9), then a light full-screen configurator with the home drawn as an architect's scale model. This second design is current, on local branch `redesign`, cut from `version-2`; that work was added to `version-2`, and so to pull request 1, on 2026-12-24. The model and API are unchanged by it.
 - **What the system is:** our validation, features, training and two serving stacks (Python, Node) around the XGBoost library; our page and 3D scene on the three.js library.
 - **Main strategic fact:** version 1's live model got a different `zip_freq` from the one it was evaluated with, and relied on ZIP price averages that fail in new areas.
-- **Next decision (owner):** choose whether the redesign joins pull request 1 or gets its own; merge (a push to `main` deploys); choose a licence; decide where the 140 MB archive should live.
+- **Next decision (owner):** merge (a push to `main` deploys); choose a licence; decide where the 140 MB archive should live.
 - **Do not break:** §8 rules 1–3 and 6.
 
 ## 1. Project Overview
@@ -19,12 +19,11 @@
 | Constraints | Vercel runs Node without Python, so the model is implemented twice |
 
 ## 2. Current State & Next Steps
-1. **[P0]** Bring the pushed `redesign` branch into pull request 1 or open a new one. *Done when:* CI passes on it and the page works on a Vercel preview.
-2. **[P0]** Review and merge pull request 1. *Done when:* `/api/health` on the live site returns `2.0.0`.
-3. **[P1]** Check the redesigned page on a real phone, in Firefox and Safari, and with a screen reader (§11).
-4. **[P1]** Choose a licence and confirm the data may be redistributed.
-5. **[P2]** Move the large files in `research/` to a release or Git LFS.
-6. **[P2]** More waterfront sales, or a separate waterfront model.
+1. **[P0]** Review and merge pull request 1. *Done when:* `/api/health` on the live site returns `2.0.0`.
+2. **[P1]** Check the redesigned page on a real phone, in Firefox and Safari, and with a screen reader (§11).
+3. **[P1]** Choose a licence and confirm the data may be redistributed.
+4. **[P2]** Move the large files in `research/` to a release or Git LFS.
+5. **[P2]** More waterfront sales, or a separate waterfront model.
 
 ## 3. Methodology — How the System Works Now
 | Stage | What it does | Origin | File |
@@ -105,7 +104,7 @@ An earlier entry gave 103,970 and 104,969 for B0 and B1. Those runs kept the 33-
 - A second reviewer found faults that the author's own tests were shaped to miss.
 
 ## 11. Known Issues & Uncertainties
-- Not live. Preview deployments of both `version-2` and `redesign` have been tested. CI has not run on `redesign`, because it runs only on pull requests and `main`.
+- Not live. Preview deployments of both `version-2` and `redesign` have been tested. CI runs on pull requests and `main` only.
 - Redesign, smoothness: 61 frames per second over 2 s in a headless browser at 1360 × 850 on the development PC (2026-12-24). Slower computers and phones are not measured.
 - Redesign, not verified: Firefox, Safari, a real phone, and a real screen reader. Reduced motion, no WebGL, window widths from 320 to 2560 px, printing, and the Python server in a browser were checked on 2026-12-24.
 - The page now downloads about 750 KB of three.js (about 187 KB with gzip, measured with `gzip -9`).
@@ -131,6 +130,7 @@ On Windows, background processes can be throttled heavily (seen here as 10–20�
 - **Notes:** the README's CI badge shows `main`, which reads "failing" until version 2 is merged. The live link opens version 1 until then. The demo video was recorded before these fixes; the visible differences are slightly darker grey text and button spacing.
 - **Commit:** all of the redesign work, the video and this README were committed on `redesign` and pushed (`a064ece`). The first push was cut off by a connection reset; it worked over HTTP/1.1.
 - **Preview:** on the Vercel build of `a064ece` the 16 browser checks pass with no page errors, the README example returns the same price, and source, model and video files are not served. GitHub renders the README with all its images.
+- **Pull request:** `version-2` was fast-forwarded to `redesign`; the title and description of pull request 1 now cover the page as well.
 - **Next:** §2.
 
 ### S-2026-12-23e — Narration and music for the demo video
