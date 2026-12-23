@@ -79,11 +79,15 @@ def test_health_and_metadata(client):
 
 
 def test_page_assets_and_security_headers(client):
-    for path in ("/", "/app.js", "/styles.css", "/favicon.svg"):
+    scripts = ("/app.js", "/scene.js", "/vendor/three.module.min.js", "/vendor/three.core.min.js")
+    for path in ("/", "/styles.css", "/favicon.svg", "/vendor/three.LICENSE.txt", *scripts):
         response = client.get(path)
         assert response.status_code == 200
+        if path in scripts:  # browsers refuse module scripts with any other type
+            assert response.headers["content-type"].startswith("text/javascript")
         assert "default-src 'self'" in response.headers["content-security-policy"]
         assert response.headers["x-content-type-options"] == "nosniff"
+    assert client.get("/vendor/three.core.min.js").headers["content-encoding"] == "gzip"
     assert client.get("/../pyproject.toml").status_code == 404
 
 

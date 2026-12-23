@@ -7,12 +7,14 @@ from __future__ import annotations
 
 import json
 import logging
+import mimetypes
 import os
 import time
 import uuid
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
@@ -30,6 +32,8 @@ if not log.handlers:  # uvicorn configures only its own loggers
     log.addHandler(_handler)
 
 WINDOW_SECONDS = 60
+# Windows can map .js to text/plain, which browsers refuse to run as a module.
+mimetypes.add_type("text/javascript", ".js")
 SECURITY_HEADERS = {
     h["key"]: h["value"]
     for h in json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["headers"][0]["headers"]
@@ -122,6 +126,8 @@ def create_app(rate_limit: int | None = None) -> FastAPI:
         yield
 
     app = FastAPI(title="Residential Property Valuation", version=__version__, lifespan=lifespan)
+
+    app.add_middleware(GZipMiddleware, minimum_size=2048)
 
     @app.middleware("http")
     async def observe(request: Request, call_next):

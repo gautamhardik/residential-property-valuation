@@ -3,157 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4efe6">
 <title>Residential Property Valuation</title>
-<meta name="description" content="Estimate what a King County, Washington home would have sold for in 2014 or 2015, with a prediction range and an explanation.">
+<meta name="description" content="Build a King County, Washington home as a 3D model and see what it would have sold for in 2014 or 2015, with a prediction range and an explanation.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="styles.css" rel="stylesheet">
 <script src="app.js" defer></script>
+<script src="scene.js" type="module"></script>
 </head>
 <body>
 <a class="skip-link" href="#form">Skip to property form</a>
 
-<header class="site-hero">
-  <div class="hero-inner">
-    <div class="hero-left">
-      <p class="hero-eyebrow">King County, Washington</p>
-      <h1 class="hero-title">Estimate residential<br><em>property value</em></h1>
-      <p class="hero-subtitle">Enter a home's details to see an estimated sale price, a realistic range around it, and what moved it.</p>
-    </div>
-    <section class="hero-model-card" aria-labelledby="model-heading">
-      <h2 class="hero-model-name" id="model-heading">How accurate is it?</h2>
-      <dl class="hero-metrics">
-        <div class="hero-metric"><dt class="hero-metric-label">Typical error</dt><dd class="hero-metric-value" id="fact-error">–</dd></div>
-        <div class="hero-metric"><dt class="hero-metric-label">In unseen ZIPs</dt><dd class="hero-metric-value" id="fact-zip">–</dd></div>
-        <div class="hero-metric"><dt class="hero-metric-label">Within 20%</dt><dd class="hero-metric-value" id="fact-within">–</dd></div>
-        <div class="hero-metric"><dt class="hero-metric-label">Holdout R²</dt><dd class="hero-metric-value" id="fact-r2">–</dd></div>
-      </dl>
-    </section>
-  </div>
+<div class="stage" id="stage">
+  <canvas id="scene" role="img" aria-label="3D model of the home described in the form"></canvas>
+  <svg class="stage-fallback" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 22 18 56v42h28V72h28v26h28V56Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M84 40V26h10v22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+</div>
+
+<header class="masthead" id="masthead">
+  <h1 class="brand">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 5 4 15v12h8v-8h8v8h8V15Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    Property Valuation
+  </h1>
+  <p class="era">King County, Washington · 2014–15 prices</p>
+  <button type="button" class="link-btn" id="about-open">About the model</button>
 </header>
 
-<main class="page-body">
-  <p class="dated-notice"><strong>Prices are from 2014 and 2015.</strong> The model learned from sales between May 2014 and May 2015, so estimates are not today's market values. This is a demonstration, not an appraisal.</p>
+<main>
+  <section class="card builder" id="builder" aria-labelledby="form-heading">
+    <h2 class="card-title" id="form-heading">Describe the home</h2>
+    <ol class="steps">
+      <li><button type="button" data-go="0"><span>1</span>Place</button></li>
+      <li><button type="button" data-go="1"><span>2</span>Size</button></li>
+      <li><button type="button" data-go="2"><span>3</span>Quality</button></li>
+      <li><button type="button" data-go="3"><span>4</span>Extras</button></li>
+    </ol>
+    <form id="form" novalidate tabindex="-1">
+      <fieldset class="step">
+        <legend>Where and when</legend>
+        <div class="field-grid">
+          <div class="field"><label for="zipcode">ZIP code</label><select id="zipcode" name="zipcode"></select></div>
+          <div class="field"><label for="period">Sale date</label><select id="period" name="period"></select></div>
+          <div class="field"><label for="yr_built">Year built</label><input id="yr_built" name="yr_built" type="number" step="1"></div>
+          <div class="field"><label for="yr_renovated">Year renovated (optional)</label><input id="yr_renovated" name="yr_renovated" type="number" step="1"></div>
+        </div>
+      </fieldset>
+      <fieldset class="step">
+        <legend>Size and rooms</legend>
+        <div class="field-grid">
+          <div class="field"><label for="sqft_living">Total living area (sq ft)</label><input id="sqft_living" name="sqft_living" type="number" step="1"></div>
+          <div class="field"><label for="sqft_basement">Of which basement (sq ft)</label><input id="sqft_basement" name="sqft_basement" type="number" step="1"></div>
+          <div class="field"><label for="sqft_lot">Lot size (sq ft)</label><input id="sqft_lot" name="sqft_lot" type="number" step="1"></div>
+          <div class="field"><label for="floors">Floors</label>
+            <div class="stepper"><button type="button" data-step="-1" data-for="floors" aria-label="Fewer floors">−</button><input id="floors" name="floors" type="number" step="0.5"><button type="button" data-step="1" data-for="floors" aria-label="More floors">+</button></div>
+          </div>
+          <div class="field"><label for="bedrooms">Bedrooms</label>
+            <div class="stepper"><button type="button" data-step="-1" data-for="bedrooms" aria-label="Fewer bedrooms">−</button><input id="bedrooms" name="bedrooms" type="number" step="1"><button type="button" data-step="1" data-for="bedrooms" aria-label="More bedrooms">+</button></div>
+          </div>
+          <div class="field"><label for="bathrooms">Bathrooms</label>
+            <div class="stepper"><button type="button" data-step="-1" data-for="bathrooms" aria-label="Fewer bathrooms">−</button><input id="bathrooms" name="bathrooms" type="number" step="0.25"><button type="button" data-step="1" data-for="bathrooms" aria-label="More bathrooms">+</button></div>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset class="step">
+        <legend>Quality and setting</legend>
+        <div class="field-grid one">
+          <div class="field slider"><label for="grade">Build grade</label><output id="grade-text" for="grade"></output><input id="grade" name="grade" type="range" min="1" max="13" step="1" value="7"></div>
+          <div class="field slider"><label for="condition">Condition</label><output id="condition-text" for="condition"></output><input id="condition" name="condition" type="range" min="1" max="5" step="1" value="3"></div>
+          <div class="field slider"><label for="view">View</label><output id="view-text" for="view"></output><input id="view" name="view" type="range" min="0" max="4" step="1" value="0"></div>
+          <div class="field"><label class="switch"><input id="waterfront" name="waterfront" type="checkbox" value="1" role="switch"><span class="switch-track" aria-hidden="true"></span><span class="switch-text">Waterfront property</span></label></div>
+        </div>
+      </fieldset>
+      <fieldset class="step">
+        <legend>Extras (optional)</legend>
+        <p class="field-hint">Leave these empty to use typical values for the ZIP code.</p>
+        <div class="field-grid">
+          <div class="field"><label for="lat">Latitude</label><input id="lat" name="lat" type="number" step="any"></div>
+          <div class="field"><label for="long">Longitude</label><input id="long" name="long" type="number" step="any"></div>
+          <div class="field"><label for="sqft_living15">Nearby homes' living area (sq ft)</label><input id="sqft_living15" name="sqft_living15" type="number" step="1"></div>
+          <div class="field"><label for="sqft_lot15">Nearby homes' lot size (sq ft)</label><input id="sqft_lot15" name="sqft_lot15" type="number" step="1"></div>
+        </div>
+      </fieldset>
+      <p class="status-msg" id="message" role="status"></p>
+      <div class="form-actions">
+        <button type="button" class="btn-ghost" id="back">Back</button>
+        <button type="button" class="btn-ghost" id="next">Next</button>
+        <button type="submit" class="btn-primary" id="submit" disabled>Estimate price</button>
+      </div>
+      <button type="button" class="link-btn" id="example" disabled>Try another example</button>
+    </form>
+  </section>
 
-  <div class="workspace">
-    <section class="card" aria-labelledby="form-heading">
-      <div class="card-header"><h2 class="card-title" id="form-heading">Property details</h2></div>
-      <form id="form" novalidate tabindex="-1">
-        <fieldset class="form-section">
-          <legend class="section-label">Home</legend>
-          <div class="field-grid">
-            <div class="field"><label for="zipcode">ZIP code</label><select id="zipcode" name="zipcode"></select></div>
-            <div class="field"><label for="yr_built">Year built</label><input id="yr_built" name="yr_built" type="number" step="1"></div>
-            <div class="field"><label for="bedrooms">Bedrooms</label><input id="bedrooms" name="bedrooms" type="number" step="1"></div>
-            <div class="field"><label for="bathrooms">Bathrooms</label><input id="bathrooms" name="bathrooms" type="number" step="0.25"></div>
-            <div class="field"><label for="sqft_living">Living area, including basement (sq ft)</label><input id="sqft_living" name="sqft_living" type="number" step="1"></div>
-            <div class="field"><label for="sqft_basement">Basement area (sq ft)</label><input id="sqft_basement" name="sqft_basement" type="number" step="1"></div>
-            <div class="field"><label for="sqft_lot">Lot size (sq ft)</label><input id="sqft_lot" name="sqft_lot" type="number" step="1"></div>
-            <div class="field"><label for="floors">Floors</label><input id="floors" name="floors" type="number" step="0.5"></div>
-          </div>
-        </fieldset>
-        <fieldset class="form-section">
-          <legend class="section-label">Quality</legend>
-          <div class="field-grid">
-            <div class="field">
-              <label for="grade">Construction grade</label>
-              <select id="grade" name="grade">
-                <option value="1">1 – Cabin</option>
-                <option value="2">2 – Substandard</option>
-                <option value="3">3 – Poor</option>
-                <option value="4">4 – Low</option>
-                <option value="5">5 – Fair</option>
-                <option value="6">6 – Low average</option>
-                <option value="7">7 – Average</option>
-                <option value="8">8 – Good</option>
-                <option value="9">9 – Better</option>
-                <option value="10">10 – Very good</option>
-                <option value="11">11 – Excellent</option>
-                <option value="12">12 – Luxury</option>
-                <option value="13">13 – Mansion</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="condition">Condition</label>
-              <select id="condition" name="condition">
-                <option value="1">1 – Poor</option>
-                <option value="2">2 – Fair</option>
-                <option value="3">3 – Average</option>
-                <option value="4">4 – Good</option>
-                <option value="5">5 – Very good</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="view">View</label>
-              <select id="view" name="view">
-                <option value="0">None</option>
-                <option value="1">Fair</option>
-                <option value="2">Average</option>
-                <option value="3">Good</option>
-                <option value="4">Excellent</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="waterfront">Waterfront</label>
-              <select id="waterfront" name="waterfront">
-                <option value="0">No</option>
-                <option value="1">Yes</option>
-              </select>
-            </div>
-          </div>
-        </fieldset>
-        <details class="more-details" id="more">
-          <summary>More details (optional)</summary>
-          <p class="field-hint">Leave these empty to use typical values for the ZIP code.</p>
-          <div class="field-grid">
-            <div class="field"><label for="yr_renovated">Year renovated</label><input id="yr_renovated" name="yr_renovated" type="number" step="1"></div>
-            <div class="field"><label for="period">Sale date</label><select id="period" name="period"></select></div>
-            <div class="field"><label for="lat">Latitude</label><input id="lat" name="lat" type="number" step="any"></div>
-            <div class="field"><label for="long">Longitude</label><input id="long" name="long" type="number" step="any"></div>
-            <div class="field"><label for="sqft_living15">Nearby homes' living area (sq ft)</label><input id="sqft_living15" name="sqft_living15" type="number" step="1"></div>
-            <div class="field"><label for="sqft_lot15">Nearby homes' lot size (sq ft)</label><input id="sqft_lot15" name="sqft_lot15" type="number" step="1"></div>
-          </div>
-        </details>
-        <p class="status-msg" id="message" role="status"></p>
-        <div class="form-actions">
-          <button type="submit" class="btn-primary" id="submit" disabled>Estimate price</button>
-          <button type="button" class="btn-secondary" id="example" disabled>Try another example</button>
-        </div>
-      </form>
-    </section>
-
-    <div class="result-column" id="results">
-      <section class="card empty-state" id="empty">
-        <h2 class="empty-label">Your estimate</h2>
-        <p class="empty-text">Your estimate will appear here.</p>
-        <p class="empty-subtext">The form starts with a real sale. Change anything, then choose Estimate price.</p>
-      </section>
-      <section class="card" id="result" aria-labelledby="result-heading" hidden>
-        <div class="result-price-section">
-          <h2 class="result-eyebrow" id="result-heading" tabindex="-1">Estimated sale price</h2>
-          <p class="result-price" id="price"></p>
-          <p class="result-range" id="range"></p>
-          <p class="result-meta-label" id="as-of"></p>
-          <ul class="result-notes" id="notes"></ul>
-        </div>
-        <div class="result-divider"></div>
-        <div class="shap-section">
-          <h3 class="perf-label shap-heading">Why this estimate?</h3>
-          <p class="factors-note" id="baseline"></p>
-          <div id="effects"></div>
-          <p class="factors-note">Each effect multiplies the price. They describe how the model works, not what causes prices.</p>
-        </div>
-        <div class="result-actions"><button type="button" class="btn-result-action" id="copy">Copy summary</button></div>
-      </section>
+  <p class="visually-hidden" id="spoken" role="status"></p>
+  <div class="results" id="results">
+    <p class="chips"><span id="summary"></span><span id="season"></span></p>
+    <div id="empty">
+      <p class="headline">What would this home <em>have sold for?</em></p>
+      <p class="lede">Describe it and the model takes shape. Drag the model to turn it.</p>
     </div>
+    <section id="result" aria-labelledby="result-heading" hidden>
+      <h2 class="kicker" id="result-heading" tabindex="-1">Estimated sale price</h2>
+      <p class="price" id="price"></p>
+      <div class="range">
+        <span class="range-end" id="range-low"></span>
+        <span class="range-track" aria-hidden="true"><span class="range-fill"></span><span class="range-dot" id="range-dot"></span></span>
+        <span class="range-end" id="range-high"></span>
+      </div>
+      <p class="hud-note" id="as-of"></p>
+      <button type="button" class="link-btn" id="why-toggle" aria-controls="why" aria-expanded="false">Why this estimate?</button>
+    </section>
   </div>
+
+  <aside class="card why" id="why" aria-labelledby="why-heading" tabindex="-1" hidden>
+    <button type="button" class="close" id="why-close" aria-label="Close explanation">×</button>
+    <h2 class="card-title" id="why-heading">Why this estimate?</h2>
+    <p class="why-lede" id="baseline"></p>
+    <div class="effects" id="effects"></div>
+    <ul class="notes" id="notes"></ul>
+    <p class="fine">Each effect multiplies the price. They describe how the model works, not what causes prices.</p>
+    <button type="button" class="btn-ghost small" id="copy">Copy summary</button>
+  </aside>
 </main>
 
-<footer class="site-footer">
-  <p id="about">Not for lending, insurance, tax or purchase decisions.</p>
-</footer>
-<noscript><p class="site-footer">This page needs JavaScript to calculate an estimate.</p></noscript>
+<dialog class="about" id="about-dialog" aria-labelledby="about-heading">
+  <button type="button" class="close" id="about-close" aria-label="Close">×</button>
+  <h2 class="card-title" id="about-heading">About the model</h2>
+  <p class="dated-notice"><strong>Prices are from 2014 and 2015.</strong> The model learned from sales between May 2014 and May 2015, so estimates are not today's market values. This is a demonstration, not an appraisal.</p>
+  <dl class="stats">
+    <div class="stat"><dt>Typical error</dt><dd id="fact-error">–</dd></div>
+    <div class="stat"><dt>In unseen ZIP codes</dt><dd id="fact-zip">–</dd></div>
+    <div class="stat"><dt>Within 20% of the price</dt><dd id="fact-within">–</dd></div>
+    <div class="stat"><dt>Holdout R²</dt><dd id="fact-r2">–</dd></div>
+  </dl>
+  <p class="fine" id="about">Not for lending, insurance, tax or purchase decisions.</p>
+  <p class="fine">The 3D model is drawn with three.js. It illustrates the form and has no effect on the estimate.</p>
+</dialog>
+<noscript><p class="fine">This page needs JavaScript to calculate an estimate.</p></noscript>
 </body>
 </html>

@@ -17,6 +17,7 @@ const TYPES = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".svg": "image/svg+xml",
+  ".txt": "text/plain; charset=utf-8",
 };
 
 function createServer() {
@@ -26,9 +27,10 @@ function createServer() {
     pathname = rewrites.find((r) => r.source === pathname)?.destination ?? pathname;
     if (HANDLERS[pathname]) return HANDLERS[pathname](req, res);
 
-    // Only files listed in public/ can be served, so ".." has nothing to reach.
+    // Only files found under public/ can be served, so ".." has nothing to reach.
     const name = pathname === "/" ? "index.html" : pathname.slice(1);
-    if (!fs.readdirSync(PUBLIC).includes(name)) {
+    const files = fs.readdirSync(PUBLIC, { recursive: true }).map((file) => file.replaceAll("\\", "/"));
+    if (!files.includes(name) || !path.extname(name)) {
       res.statusCode = 404;
       return res.end("Not found");
     }

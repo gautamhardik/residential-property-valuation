@@ -11,9 +11,10 @@ test:
 	npm test
 tune:           ## search parameters, about 15 minutes
 	uv run python -m valuation.training --tune
-train:          ## evaluate, check quality gates, export models/ and refresh golden.json
+train:          ## evaluate, check quality gates, export models/, refresh golden.json and the README chart
 	uv run python -m valuation.training
 	uv run python -m tests.make_golden
+	uv run python docs/make_chart.py
 golden:
 	uv run python -m tests.make_golden
 serve:          ## Python service on http://127.0.0.1:8000
