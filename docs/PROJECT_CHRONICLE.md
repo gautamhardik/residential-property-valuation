@@ -1,11 +1,11 @@
 # Project Chronicle — Residential Property Valuation
 
-> **Last updated:** 2026-12-23 · **Status:** version 2.0.0 on branch `version-2`, not merged or deployed · **Headline result:** holdout median error 8.7%, R² 0.907; unseen ZIPs 10.5% (version 1: 15.8%)
+> **Last updated:** 2026-12-23 · **Status:** version 2.0.0 in [pull request 1](https://github.com/gautamhardik/residential-property-valuation/pull/1), checks passing, not merged · **Headline result:** holdout median error 8.7%, R² 0.907; unseen ZIPs 10.5% (version 1: 15.8%)
 > **Upstream:** https://github.com/gautamhardik/residential-property-valuation, cloned at `1ec607d`
 
 ## 0. Briefing (read this first)
 - **Task:** estimate King County, WA sale prices (May 2014 – May 2015) with a range and an explanation, as a web page and API.
-- **Where we are:** version 1 was audited and rebuilt as 2.0.0 on branch `version-2`. All tests pass locally. The public site still runs version 1.
+- **Where we are:** version 1 was audited and rebuilt as 2.0.0 on branch `version-2`. Its checks and preview deployment pass. The public site still runs version 1.
 - **What the system is:** our validation, features, training and two serving stacks (Python, Node) around the XGBoost library.
 - **Main strategic fact:** version 1's live model got a different `zip_freq` from the one it was evaluated with, and relied on ZIP price averages that fail in new areas.
 - **Next decision (owner):** merge (a push to `main` deploys), choose a licence, decide where the 140 MB archive should live.
@@ -19,7 +19,7 @@
 | Constraints | Vercel runs Node without Python, so the model is implemented twice |
 
 ## 2. Current State & Next Steps
-1. **[P0]** Review the pull request, check the preview, merge. *Done when:* `/api/health` on the live site returns `2.0.0`.
+1. **[P0]** Review and merge pull request 1. *Done when:* `/api/health` on the live site returns `2.0.0`.
 2. **[P1]** Choose a licence and confirm the data may be redistributed.
 3. **[P2]** Move the large files in `research/` to a release or Git LFS.
 4. **[P2]** More waterfront sales, or a separate waterfront model.
@@ -92,11 +92,12 @@ An earlier entry gave 103,970 and 104,969 for B0 and B1. Those runs kept the 33-
 - A second reviewer found faults that the author's own tests were shaped to miss.
 
 ## 11. Known Issues & Uncertainties
-- Not deployed. The Vercel bundle was checked with a local `vercel build` only.
+- Not live. Only a preview deployment has been tested.
+- Four Vercel projects build this repository on every push. `propertyvaluationbyhardik` is the public one; the other three look like leftovers.
 - Waterfront homes are under-predicted.
 - The rate limit is per process.
 - No licence file; redistribution terms of the data are unconfirmed.
-- Vercel may turn an empty JSON body into `{}` and answer 422 instead of 400. [UNVERIFIED]
+- An empty body gets 422 on Vercel and 400 from the Python service (seen on the preview). Harmless.
 
 ## 12. Environment & How to Run
 `uv sync`, then `uv run uvicorn valuation.server:app` or `npm run dev`. Checks: `make check`. Training: `make train` (about a minute), `make tune` (several minutes).
@@ -111,6 +112,8 @@ On Windows, background processes can be throttled heavily (seen here as 10–20�
 - **Final check:** the files git would commit (without `research/`) were exported to an empty folder; all 83 tests and the linter pass there. `docs/screenshot.jpg` was then current with the final page.
 - **Review loop:** a second, independent review found ten further defects in the rebuild, including rules 4 and 5 above and example coordinates that stayed in the form. Nine were fixed; the tenth only affects the order of errors for unknown numeric field names.
 - **Decisions:** keep both serving stacks; drop ZIP prices as a feature; accept about 0.2 points of median error for the size guarantee.
+- **Pull request:** commit `44da2be` pushed to `version-2`; pull request 1 opened. All 7 CI jobs passed (Python 3.11 and 3.13 on Linux and Windows, Node 20 and 24, Docker).
+- **Preview:** API, error codes, security headers and page checked on the `propertyvaluationbyhardik` preview; prices match local ones; source and data files are not served. Requests took 0.5–0.8 s from India.
 - **Next:** §2.
 
 ## 14. Glossary

@@ -49,8 +49,8 @@ running the code. Items marked **live** were also seen on the deployed site.
   Fixed: one schema file, and the page reads its figures from the API.
 - `uvicorn app.backend.main:app`, the command in the file's own instructions, served
   a page whose API calls returned 404. Fixed.
-- `vercel.json` used the deprecated `builds` setting. Fixed; checked with a local
-  `vercel build`, not with a deployment.
+- `vercel.json` used the deprecated `builds` setting. Fixed; checked on a
+  Vercel preview deployment.
 - Prices were shown to the cent. Fixed: whole dollars.
 
 ## Accuracy: version 1 against version 2
