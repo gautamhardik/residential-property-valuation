@@ -20,7 +20,11 @@
 [API](#api) &nbsp;·&nbsp;
 [Model card](docs/MODEL_CARD.md)
 
-<a href="docs/demo.mp4"><img src="docs/images/demo.webp" width="920" alt="Animated preview: the Maquette logo, then a 3D model of a home changes as the form is filled in, then an estimated price, a likely range and the reasons appear, and the season changes with the sale date"></a>
+
+
+https://github.com/user-attachments/assets/cdbdc56d-79ac-4d21-b44a-304546625fd8
+
+
 
 </div>
 
