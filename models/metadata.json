@@ -1,0 +1,835 @@
+{
+ "model_version": "2.0.0",
+ "trained_on": "2026-12-23",
+ "algorithm": "XGBoost regression on log price with monotonic constraints",
+ "training_rows": 16109,
+ "sales_period": "May 2014 to May 2015",
+ "data_sha256": "b389554a8ef322c41d24fd44061b88db4b777d72873fd9b02dab5e0d72138f72",
+ "model_sha256": "475bb41313152ed7d43ba736e6dd79c3544795288c8bf0a9f2c9f53556a900d5",
+ "libraries": {
+  "python": "3.12.13",
+  "xgboost": "3.5.0"
+ },
+ "params": {
+  "n_estimators": 496,
+  "learning_rate": 0.0243,
+  "max_depth": 6,
+  "min_child_weight": 18,
+  "subsample": 0.69,
+  "colsample_bytree": 0.42,
+  "reg_lambda": 1.89
+ },
+ "features": [
+  "bedrooms",
+  "bathrooms",
+  "sqft_living",
+  "sqft_lot",
+  "floors",
+  "waterfront",
+  "view",
+  "condition",
+  "grade",
+  "sqft_above",
+  "sqft_basement",
+  "lat",
+  "long",
+  "sqft_living15",
+  "sqft_lot15",
+  "yr_built",
+  "yr_renovated",
+  "sale_period",
+  "age",
+  "since_update",
+  "living_per_bedroom",
+  "dist_to_center_km"
+ ],
+ "metrics": {
+  "holdout": {
+   "n": 3222,
+   "rmse": 112017,
+   "mae": 64911,
+   "median_ape": 0.087,
+   "within_20pct": 0.8315,
+   "r2": 0.9075,
+   "mean_bias": 1167,
+   "interval_coverage": 0.905
+  },
+  "holdout_zip_only": {
+   "n": 3222,
+   "rmse": 129802,
+   "mae": 72968,
+   "median_ape": 0.097,
+   "within_20pct": 0.7896,
+   "r2": 0.8757,
+   "mean_bias": -5193,
+   "interval_coverage": 0.9016
+  },
+  "zip_held_out": {
+   "n": 12887,
+   "rmse": 133130,
+   "mae": 77416,
+   "median_ape": 0.105,
+   "within_20pct": 0.7577,
+   "r2": 0.8619,
+   "mean_bias": 4598,
+   "interval_coverage": 0.8556
+  },
+  "later_sales": {
+   "n": 2827,
+   "rmse": 121200,
+   "mae": 74251,
+   "median_ape": 0.1058,
+   "within_20pct": 0.809,
+   "r2": 0.8827,
+   "mean_bias": -27877,
+   "interval_coverage": 0.8829,
+   "trained_before": "20150301"
+  }
+ },
+ "interval": {
+  "coverage": 0.9,
+  "exact": {
+   "bands": [
+    {
+     "up_to": 301312,
+     "half_width": 0.2923
+    },
+    {
+     "up_to": 405171,
+     "half_width": 0.2519
+    },
+    {
+     "up_to": 523071,
+     "half_width": 0.2398
+    },
+    {
+     "up_to": 689617,
+     "half_width": 0.2362
+    },
+    {
+     "up_to": null,
+     "half_width": 0.2714
+    }
+   ],
+   "waterfront_half_width": 0.4512
+  },
+  "zip_typical": {
+   "bands": [
+    {
+     "up_to": 303692,
+     "half_width": 0.3184
+    },
+    {
+     "up_to": 410119,
+     "half_width": 0.287
+    },
+    {
+     "up_to": 524789,
+     "half_width": 0.2713
+    },
+    {
+     "up_to": 676562,
+     "half_width": 0.2604
+    },
+    {
+     "up_to": null,
+     "half_width": 0.2935
+    }
+   ],
+   "waterfront_half_width": 0.5139
+  }
+ },
+ "importance": {
+  "lat": 0.1792,
+  "grade": 0.134,
+  "dist_to_center_km": 0.1126,
+  "sqft_living": 0.0946,
+  "living_per_bedroom": 0.0586,
+  "sqft_living15": 0.0528,
+  "sqft_above": 0.0364,
+  "long": 0.0274,
+  "view": 0.0265,
+  "sale_period": 0.0218,
+  "condition": 0.0216,
+  "bathrooms": 0.0196,
+  "sqft_lot": 0.0168,
+  "age": 0.0129,
+  "sqft_lot15": 0.0117,
+  "yr_built": 0.0115,
+  "since_update": 0.0096,
+  "waterfront": 0.0086,
+  "floors": 0.0071,
+  "bedrooms": 0.0058,
+  "sqft_basement": 0.0043,
+  "yr_renovated": 0.0035
+ },
+ "examples": [
+  {
+   "bedrooms": 3,
+   "bathrooms": 1.5,
+   "sqft_living": 1070,
+   "sqft_lot": 5150,
+   "floors": 1.0,
+   "yr_built": 1940,
+   "zipcode": 98106,
+   "waterfront": 0,
+   "view": 0,
+   "condition": 4,
+   "grade": 6,
+   "sqft_basement": 0,
+   "yr_renovated": 0,
+   "lat": 47.5335,
+   "long": -122.349,
+   "sqft_living15": 1020,
+   "sqft_lot15": 4800,
+   "sale_year": 2014,
+   "sale_quarter": 3
+  },
+  {
+   "bedrooms": 4,
+   "bathrooms": 1.0,
+   "sqft_living": 1680,
+   "sqft_lot": 5043,
+   "floors": 1.5,
+   "yr_built": 1911,
+   "zipcode": 98118,
+   "waterfront": 0,
+   "view": 0,
+   "condition": 4,
+   "grade": 6,
+   "sqft_basement": 0,
+   "yr_renovated": 0,
+   "lat": 47.5354,
+   "long": -122.273,
+   "sqft_living15": 1560,
+   "sqft_lot15": 5765,
+   "sale_year": 2015,
+   "sale_quarter": 1
+  },
+  {
+   "bedrooms": 3,
+   "bathrooms": 2.0,
+   "sqft_living": 1400,
+   "sqft_lot": 7293,
+   "floors": 1.0,
+   "yr_built": 1963,
+   "zipcode": 98008,
+   "waterfront": 0,
+   "view": 0,
+   "condition": 4,
+   "grade": 7,
+   "sqft_basement": 0,
+   "yr_renovated": 0,
+   "lat": 47.586,
+   "long": -122.12,
+   "sqft_living15": 1600,
+   "sqft_lot15": 7960,
+   "sale_year": 2014,
+   "sale_quarter": 2
+  },
+  {
+   "bedrooms": 3,
+   "bathrooms": 2.5,
+   "sqft_living": 2270,
+   "sqft_lot": 9822,
+   "floors": 2.0,
+   "yr_built": 1988,
+   "zipcode": 98052,
+   "waterfront": 0,
+   "view": 0,
+   "condition": 3,
+   "grade": 9,
+   "sqft_basement": 0,
+   "yr_renovated": 0,
+   "lat": 47.6685,
+   "long": -122.137,
+   "sqft_living15": 2790,
+   "sqft_lot15": 8089,
+   "sale_year": 2014,
+   "sale_quarter": 3
+  },
+  {
+   "bedrooms": 5,
+   "bathrooms": 3.5,
+   "sqft_living": 4170,
+   "sqft_lot": 9090,
+   "floors": 2.0,
+   "yr_built": 2008,
+   "zipcode": 98004,
+   "waterfront": 0,
+   "view": 0,
+   "condition": 3,
+   "grade": 10,
+   "sqft_basement": 0,
+   "yr_renovated": 0,
+   "lat": 47.5918,
+   "long": -122.196,
+   "sqft_living15": 1930,
+   "sqft_lot15": 13635,
+   "sale_year": 2014,
+   "sale_quarter": 4
+  }
+ ],
+ "zip_table": {
+  "98001": {
+   "lat": 47.3159,
+   "long": -122.271,
+   "radius_km": 6.59,
+   "sqft_living15": 1735,
+   "sqft_lot15": 8988,
+   "homes": 270
+  },
+  "98002": {
+   "lat": 47.3066,
+   "long": -122.215,
+   "radius_km": 5.19,
+   "sqft_living15": 1420,
+   "sqft_lot15": 7276,
+   "homes": 151
+  },
+  "98003": {
+   "lat": 47.3289,
+   "long": -122.308,
+   "radius_km": 9.74,
+   "sqft_living15": 1762,
+   "sqft_lot15": 8635,
+   "homes": 202
+  },
+  "98004": {
+   "lat": 47.6215,
+   "long": -122.205,
+   "radius_km": 7.94,
+   "sqft_living15": 2470,
+   "sqft_lot15": 11262,
+   "homes": 233
+  },
+  "98005": {
+   "lat": 47.6034,
+   "long": -122.168,
+   "radius_km": 6.16,
+   "sqft_living15": 2440,
+   "sqft_lot15": 11840,
+   "homes": 125
+  },
+  "98006": {
+   "lat": 47.5574,
+   "long": -122.147,
+   "radius_km": 3.94,
+   "sqft_living15": 2700,
+   "sqft_lot15": 10200,
+   "homes": 375
+  },
+  "98007": {
+   "lat": 47.6065,
+   "long": -122.142,
+   "radius_km": 6.0,
+   "sqft_living15": 2050,
+   "sqft_lot15": 8800,
+   "homes": 102
+  },
+  "98008": {
+   "lat": 47.6188,
+   "long": -122.117,
+   "radius_km": 5.06,
+   "sqft_living15": 1950,
+   "sqft_lot15": 8591,
+   "homes": 207
+  },
+  "98010": {
+   "lat": 47.3357,
+   "long": -122.0015,
+   "radius_km": 10.28,
+   "sqft_living15": 1875,
+   "sqft_lot15": 18963,
+   "homes": 74
+  },
+  "98011": {
+   "lat": 47.7573,
+   "long": -122.201,
+   "radius_km": 4.36,
+   "sqft_living15": 2180,
+   "sqft_lot15": 8856,
+   "homes": 151
+  },
+  "98014": {
+   "lat": 47.6709,
+   "long": -121.9115,
+   "radius_km": 44.89,
+   "sqft_living15": 1865,
+   "sqft_lot15": 22218,
+   "homes": 82
+  },
+  "98019": {
+   "lat": 47.7362,
+   "long": -121.966,
+   "radius_km": 36.95,
+   "sqft_living15": 2070,
+   "sqft_lot15": 10101,
+   "homes": 147
+  },
+  "98022": {
+   "lat": 47.2064,
+   "long": -121.999,
+   "radius_km": 10.27,
+   "sqft_living15": 1680,
+   "sqft_lot15": 9317,
+   "homes": 172
+  },
+  "98023": {
+   "lat": 47.3085,
+   "long": -122.365,
+   "radius_km": 4.61,
+   "sqft_living15": 1960,
+   "sqft_lot15": 8374,
+   "homes": 363
+  },
+  "98024": {
+   "lat": 47.5619,
+   "long": -121.9035,
+   "radius_km": 6.17,
+   "sqft_living15": 2205,
+   "sqft_lot15": 64904,
+   "homes": 58
+  },
+  "98027": {
+   "lat": 47.5322,
+   "long": -122.0475,
+   "radius_km": 11.68,
+   "sqft_living15": 2330,
+   "sqft_lot15": 9987,
+   "homes": 296
+  },
+  "98028": {
+   "lat": 47.7558,
+   "long": -122.244,
+   "radius_km": 2.99,
+   "sqft_living15": 2040,
+   "sqft_lot15": 9800,
+   "homes": 229
+  },
+  "98029": {
+   "lat": 47.5592,
+   "long": -122.002,
+   "radius_km": 3.23,
+   "sqft_living15": 2120,
+   "sqft_lot15": 4950,
+   "homes": 249
+  },
+  "98030": {
+   "lat": 47.3695,
+   "long": -122.185,
+   "radius_km": 3.58,
+   "sqft_living15": 1850,
+   "sqft_lot15": 7374,
+   "homes": 188
+  },
+  "98031": {
+   "lat": 47.4043,
+   "long": -122.189,
+   "radius_km": 10.34,
+   "sqft_living15": 1850,
+   "sqft_lot15": 7800,
+   "homes": 203
+  },
+  "98032": {
+   "lat": 47.3743,
+   "long": -122.285,
+   "radius_km": 4.43,
+   "sqft_living15": 1660,
+   "sqft_lot15": 8000,
+   "homes": 90
+  },
+  "98033": {
+   "lat": 47.683,
+   "long": -122.187,
+   "radius_km": 4.0,
+   "sqft_living15": 2090,
+   "sqft_lot15": 8960,
+   "homes": 325
+  },
+  "98034": {
+   "lat": 47.7223,
+   "long": -122.211,
+   "radius_km": 7.59,
+   "sqft_living15": 1790,
+   "sqft_lot15": 7800,
+   "homes": 388
+  },
+  "98038": {
+   "lat": 47.3634,
+   "long": -122.0335,
+   "radius_km": 10.82,
+   "sqft_living15": 2010,
+   "sqft_lot15": 6804,
+   "homes": 446
+  },
+  "98039": {
+   "lat": 47.6225,
+   "long": -122.2355,
+   "radius_km": 2.12,
+   "sqft_living15": 3115,
+   "sqft_lot15": 17263,
+   "homes": 36
+  },
+  "98040": {
+   "lat": 47.5631,
+   "long": -122.225,
+   "radius_km": 4.01,
+   "sqft_living15": 2860,
+   "sqft_lot15": 11713,
+   "homes": 204
+  },
+  "98042": {
+   "lat": 47.3666,
+   "long": -122.115,
+   "radius_km": 8.28,
+   "sqft_living15": 1970,
+   "sqft_lot15": 8049,
+   "homes": 427
+  },
+  "98045": {
+   "lat": 47.4777,
+   "long": -121.768,
+   "radius_km": 26.82,
+   "sqft_living15": 1680,
+   "sqft_lot15": 11560,
+   "homes": 157
+  },
+  "98052": {
+   "lat": 47.6832,
+   "long": -122.117,
+   "radius_km": 7.68,
+   "sqft_living15": 2230,
+   "sqft_lot15": 8458,
+   "homes": 429
+  },
+  "98053": {
+   "lat": 47.6817,
+   "long": -122.025,
+   "radius_km": 9.53,
+   "sqft_living15": 2320,
+   "sqft_lot15": 7489,
+   "homes": 307
+  },
+  "98055": {
+   "lat": 47.4545,
+   "long": -122.199,
+   "radius_km": 4.48,
+   "sqft_living15": 1714,
+   "sqft_lot15": 7500,
+   "homes": 197
+  },
+  "98056": {
+   "lat": 47.5099,
+   "long": -122.182,
+   "radius_km": 4.02,
+   "sqft_living15": 1850,
+   "sqft_lot15": 7722,
+   "homes": 310
+  },
+  "98058": {
+   "lat": 47.4474,
+   "long": -122.153,
+   "radius_km": 8.08,
+   "sqft_living15": 1900,
+   "sqft_lot15": 8314,
+   "homes": 333
+  },
+  "98059": {
+   "lat": 47.4894,
+   "long": -122.146,
+   "radius_km": 6.87,
+   "sqft_living15": 2220,
+   "sqft_lot15": 9131,
+   "homes": 355
+  },
+  "98065": {
+   "lat": 47.5338,
+   "long": -121.871,
+   "radius_km": 9.69,
+   "sqft_living15": 2460,
+   "sqft_lot15": 5900,
+   "homes": 235
+  },
+  "98070": {
+   "lat": 47.4215,
+   "long": -122.461,
+   "radius_km": 10.53,
+   "sqft_living15": 1748,
+   "sqft_lot15": 39909,
+   "homes": 84
+  },
+  "98072": {
+   "lat": 47.749,
+   "long": -122.132,
+   "radius_km": 8.14,
+   "sqft_living15": 2320,
+   "sqft_lot15": 15000,
+   "homes": 203
+  },
+  "98074": {
+   "lat": 47.6256,
+   "long": -122.048,
+   "radius_km": 4.59,
+   "sqft_living15": 2540,
+   "sqft_lot15": 10091,
+   "homes": 323
+  },
+  "98075": {
+   "lat": 47.5879,
+   "long": -122.018,
+   "radius_km": 5.13,
+   "sqft_living15": 2980,
+   "sqft_lot15": 10295,
+   "homes": 283
+  },
+  "98077": {
+   "lat": 47.7471,
+   "long": -122.064,
+   "radius_km": 4.22,
+   "sqft_living15": 2790,
+   "sqft_lot15": 37206,
+   "homes": 147
+  },
+  "98092": {
+   "lat": 47.3099,
+   "long": -122.181,
+   "radius_km": 13.33,
+   "sqft_living15": 2090,
+   "sqft_lot15": 8040,
+   "homes": 257
+  },
+  "98102": {
+   "lat": 47.6371,
+   "long": -122.321,
+   "radius_km": 2.03,
+   "sqft_living15": 1830,
+   "sqft_lot15": 3300,
+   "homes": 79
+  },
+  "98103": {
+   "lat": 47.6798,
+   "long": -122.345,
+   "radius_km": 3.58,
+   "sqft_living15": 1480,
+   "sqft_lot15": 3750,
+   "homes": 455
+  },
+  "98105": {
+   "lat": 47.6654,
+   "long": -122.29,
+   "radius_km": 3.0,
+   "sqft_living15": 1795,
+   "sqft_lot15": 4080,
+   "homes": 176
+  },
+  "98106": {
+   "lat": 47.5321,
+   "long": -122.357,
+   "radius_km": 6.35,
+   "sqft_living15": 1330,
+   "sqft_lot15": 5080,
+   "homes": 243
+  },
+  "98107": {
+   "lat": 47.6711,
+   "long": -122.372,
+   "radius_km": 2.57,
+   "sqft_living15": 1490,
+   "sqft_lot15": 3907,
+   "homes": 210
+  },
+  "98108": {
+   "lat": 47.552,
+   "long": -122.304,
+   "radius_km": 3.95,
+   "sqft_living15": 1520,
+   "sqft_lot15": 5225,
+   "homes": 145
+  },
+  "98109": {
+   "lat": 47.6376,
+   "long": -122.351,
+   "radius_km": 10.84,
+   "sqft_living15": 1820,
+   "sqft_lot15": 3600,
+   "homes": 81
+  },
+  "98112": {
+   "lat": 47.6296,
+   "long": -122.3,
+   "radius_km": 1.92,
+   "sqft_living15": 2035,
+   "sqft_lot15": 4403,
+   "homes": 206
+  },
+  "98115": {
+   "lat": 47.6847,
+   "long": -122.304,
+   "radius_km": 3.36,
+   "sqft_living15": 1640,
+   "sqft_lot15": 5253,
+   "homes": 431
+  },
+  "98116": {
+   "lat": 47.5734,
+   "long": -122.392,
+   "radius_km": 2.24,
+   "sqft_living15": 1600,
+   "sqft_lot15": 5150,
+   "homes": 257
+  },
+  "98117": {
+   "lat": 47.6861,
+   "long": -122.379,
+   "radius_km": 2.17,
+   "sqft_living15": 1485,
+   "sqft_lot15": 4700,
+   "homes": 430
+  },
+  "98118": {
+   "lat": 47.5458,
+   "long": -122.275,
+   "radius_km": 4.24,
+   "sqft_living15": 1550,
+   "sqft_lot15": 5378,
+   "homes": 373
+  },
+  "98119": {
+   "lat": 47.6405,
+   "long": -122.368,
+   "radius_km": 1.72,
+   "sqft_living15": 1760,
+   "sqft_lot15": 3600,
+   "homes": 142
+  },
+  "98122": {
+   "lat": 47.6103,
+   "long": -122.299,
+   "radius_km": 1.66,
+   "sqft_living15": 1590,
+   "sqft_lot15": 3728,
+   "homes": 208
+  },
+  "98125": {
+   "lat": 47.7165,
+   "long": -122.302,
+   "radius_km": 2.67,
+   "sqft_living15": 1560,
+   "sqft_lot15": 7547,
+   "homes": 312
+  },
+  "98126": {
+   "lat": 47.5448,
+   "long": -122.375,
+   "radius_km": 4.36,
+   "sqft_living15": 1390,
+   "sqft_lot15": 5040,
+   "homes": 256
+  },
+  "98133": {
+   "lat": 47.7321,
+   "long": -122.342,
+   "radius_km": 5.14,
+   "sqft_living15": 1509,
+   "sqft_lot15": 7524,
+   "homes": 365
+  },
+  "98136": {
+   "lat": 47.542,
+   "long": -122.388,
+   "radius_km": 3.09,
+   "sqft_living15": 1575,
+   "sqft_lot15": 5735,
+   "homes": 190
+  },
+  "98144": {
+   "lat": 47.5879,
+   "long": -122.2965,
+   "radius_km": 3.57,
+   "sqft_living15": 1570,
+   "sqft_lot15": 4000,
+   "homes": 248
+  },
+  "98146": {
+   "lat": 47.5036,
+   "long": -122.358,
+   "radius_km": 2.78,
+   "sqft_living15": 1440,
+   "sqft_lot15": 8100,
+   "homes": 215
+  },
+  "98148": {
+   "lat": 47.4332,
+   "long": -122.3305,
+   "radius_km": 3.18,
+   "sqft_living15": 1510,
+   "sqft_lot15": 8899,
+   "homes": 36
+  },
+  "98155": {
+   "lat": 47.7538,
+   "long": -122.305,
+   "radius_km": 3.48,
+   "sqft_living15": 1630,
+   "sqft_lot15": 8699,
+   "homes": 325
+  },
+  "98166": {
+   "lat": 47.4561,
+   "long": -122.349,
+   "radius_km": 6.19,
+   "sqft_living15": 1850,
+   "sqft_lot15": 10500,
+   "homes": 189
+  },
+  "98168": {
+   "lat": 47.4886,
+   "long": -122.3145,
+   "radius_km": 4.55,
+   "sqft_living15": 1370,
+   "sqft_lot15": 9075,
+   "homes": 198
+  },
+  "98177": {
+   "lat": 47.7542,
+   "long": -122.369,
+   "radius_km": 5.93,
+   "sqft_living15": 2130,
+   "sqft_lot15": 8370,
+   "homes": 185
+  },
+  "98178": {
+   "lat": 47.4996,
+   "long": -122.246,
+   "radius_km": 2.56,
+   "sqft_living15": 1585,
+   "sqft_lot15": 7205,
+   "homes": 200
+  },
+  "98188": {
+   "lat": 47.4482,
+   "long": -122.281,
+   "radius_km": 2.72,
+   "sqft_living15": 1590,
+   "sqft_lot15": 9375,
+   "homes": 103
+  },
+  "98198": {
+   "lat": 47.3941,
+   "long": -122.317,
+   "radius_km": 5.78,
+   "sqft_living15": 1630,
+   "sqft_lot15": 8100,
+   "homes": 205
+  },
+  "98199": {
+   "lat": 47.6475,
+   "long": -122.397,
+   "radius_km": 2.87,
+   "sqft_living15": 1830,
+   "sqft_lot15": 5499,
+   "homes": 233
+  }
+ }
+}

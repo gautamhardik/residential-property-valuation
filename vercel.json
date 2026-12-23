@@ -1,26 +1,25 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "version": 2,
-  "builds": [
-    { "src": "public/index.html", "use": "@vercel/static" },
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "public",
+  "functions": {
+    "api/*.js": { "maxDuration": 10 }
+  },
+  "rewrites": [{ "source": "/health", "destination": "/api/health" }],
+  "headers": [
     {
-      "src": "api/predict.js",
-      "use": "@vercel/node",
-      "config": {
-        "includeFiles": [
-          "node/scorer.js",
-          "models/deployed/tabular_model.json",
-          "models/deployed/tabular_pipeline.json",
-          "models/deployed/tabular_meta.json"
-        ]
-      }
-    },
-    { "src": "api/health.js", "use": "@vercel/node" }
-  ],
-  "routes": [
-    { "src": "/api/predict", "dest": "/api/predict.js" },
-    { "src": "/api/health", "dest": "/api/health.js" },
-    { "src": "/health", "dest": "/api/health.js" },
-    { "src": "^/$", "dest": "/public/index.html" }
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+        },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), geolocation=(), microphone=()" }
+      ]
+    }
   ]
 }

@@ -1,0 +1,11 @@
+# LF everywhere, so checksums and golden files are identical on every OS.
+* text=auto eol=lf
+*.png binary
+*.mp4 binary
+*.pt binary
+*.npz binary
+*.pkl binary
+*.joblib binary
+*.gz binary
+# Third-party files are kept byte for byte.
+public/vendor/** -text
