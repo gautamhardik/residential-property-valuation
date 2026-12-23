@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f4efe6">
-<title>Residential Property Valuation</title>
+<title>Maquette · Every price, to scale</title>
 <meta name="description" content="Build a King County, Washington home as a 3D model and see what it would have sold for in 2014 or 2015, with a prediction range and an explanation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maquette · Every price, to scale">
+<meta property="og:description" content="Describe a King County home, watch it take shape as a scale model, and see what it would have sold for in 2014 or 2015, and why.">
+<meta property="og:image" content="https://propertyvaluationbyhardik.vercel.app/og.jpg">
+<meta property="og:image:alt" content="The Maquette logo beside a scale model of a waterfront home">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,11 +31,12 @@
 
 <header class="masthead" id="masthead">
   <h1 class="brand">
-    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 5 4 15v12h8v-8h8v8h8V15Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-    Property Valuation
+    <svg class="mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path class="mark-line" pathLength="1" d="M6 24.5V13.5L11 7L16 13.5L21 7L26 13.5V24.5"/><path class="mark-line mark-plinth" pathLength="1" d="M3 28H29"/><path class="mark-window" d="M19 17.5h4v4h-4z"/></svg>
+    Maquette
   </h1>
+  <p class="tagline">Every price, to scale.</p>
   <p class="era">King County, Washington · 2014–15 prices</p>
-  <button type="button" class="link-btn" id="about-open">About the model</button>
+  <button type="button" class="link-btn" id="about-open">About</button>
 </header>
 
 <main>
@@ -130,7 +137,8 @@
 
 <dialog class="about" id="about-dialog" aria-labelledby="about-heading">
   <button type="button" class="close" id="about-close" aria-label="Close">×</button>
-  <h2 class="card-title" id="about-heading">About the model</h2>
+  <h2 class="card-title" id="about-heading">About Maquette</h2>
+  <p class="about-name">A maquette is the small scale model an architect makes before the real thing. This one also tells you what the home would have sold for.</p>
   <p class="dated-notice"><strong>Prices are from 2014 and 2015.</strong> The model learned from sales between May 2014 and May 2015, so estimates are not today's market values. This is a demonstration, not an appraisal.</p>
   <dl class="stats">
     <div class="stat"><dt>Typical error</dt><dd id="fact-error">–</dd></div>

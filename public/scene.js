@@ -72,6 +72,7 @@ const POST = new THREE.CylinderGeometry(1, 1, 1, 20);
 const DISC = new THREE.CylinderGeometry(1, 1, 1, 56);
 const CONE = new THREE.ConeGeometry(1, 1, 28);
 const BALL = new THREE.IcosahedronGeometry(1, 3);
+const PLATE = new THREE.PlaneGeometry(1, 1 / 8);
 
 function gablePrism(width, rise, depth) {
   const shape = new THREE.Shape();
@@ -82,6 +83,25 @@ function gablePrism(width, rise, depth) {
   const geometry = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false });
   geometry.translate(0, 0, -depth / 2);
   return geometry;
+}
+
+/** The name on the plinth, drawn once and redrawn when the web font arrives. */
+const plate = document.createElement("canvas");
+plate.width = 1024;
+plate.height = 128;
+const plateTexture = new THREE.CanvasTexture(plate);
+plateTexture.colorSpace = THREE.SRGBColorSpace;
+plateTexture.anisotropy = 8;
+function drawPlate() {
+  const pen = plate.getContext("2d");
+  pen.clearRect(0, 0, plate.width, plate.height);
+  pen.font = '600 84px Fraunces, Georgia, serif';
+  pen.letterSpacing = "26px";
+  pen.textAlign = "center";
+  pen.textBaseline = "middle";
+  pen.fillStyle = "#4a4338";
+  pen.fillText("MAQUETTE", plate.width / 2 + 13, plate.height / 2 + 6);
+  plateTexture.needsUpdate = true;
 }
 
 /** Builds the lot for one home. Returns the group and what the animation needs. */
@@ -125,6 +145,15 @@ function buildLot(home) {
   // --- plinth, lawn ---------------------------------------------------------
   const plaster = paint(0xe6dfd2, { roughness: 1 });
   block(lot, plaster, width + 0.5, BASE, side + 0.5, offset, -0.12 - BASE / 2, 0);
+  const name = own(new THREE.MeshStandardMaterial({ map: plateTexture, transparent: true, roughness: 1, depthWrite: false }));
+  for (const turn of [0, 1, 2, 3]) {
+    const across = turn % 2 ? side : width;
+    const label = add(lot, PLATE, name, false);
+    label.scale.setScalar(Math.min(across * 0.45, 3.6));
+    const out = (turn % 2 ? width : side) / 2 + 0.253;
+    label.rotation.y = (turn * Math.PI) / 2;
+    label.position.set(offset + Math.sin(label.rotation.y) * out, -0.12 - BASE / 2, Math.cos(label.rotation.y) * out);
+  }
   block(lot, paint(season.lawn, { roughness: 1 }), side, 0.12, side, 0, -0.06, 0, false);
 
   // --- house --------------------------------------------------------------
@@ -631,6 +660,11 @@ function start() {
     draw();
   });
 
+  drawPlate();
+  document.fonts?.load("600 84px Fraunces").then(() => {
+    drawPlate();
+    draw();
+  });
   rebuild();
   resize();
   stage.classList.add("has-scene");

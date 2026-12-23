@@ -261,7 +261,7 @@ function showResult(result) {
   $("spoken").textContent = `Estimated sale price ${dollars(result.predicted_price)}, likely range ${range}.`;
   form.dispatchEvent(new CustomEvent("home:estimate"));
   summary = [
-    `Estimated sale price: ${dollars(result.predicted_price)} (${result.valued_as_of} prices)`,
+    `Maquette estimate: ${dollars(result.predicted_price)} (${result.valued_as_of} prices)`,
     `Likely range: ${range}`,
     `Model ${result.model_version}. Not an appraisal.`,
   ].join("\n");
