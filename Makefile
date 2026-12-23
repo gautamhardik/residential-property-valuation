@@ -1,23 +1,24 @@
-PYTHON ?= python
+.PHONY: install check test lint tune train golden serve serve-node docker
 
-install:
-	$(PYTHON) -m pip install --upgrade pip
-	$(PYTHON) -m pip install -r requirements.txt
-	$(PYTHON) -m pip install pytest
-
-format:
-	$(PYTHON) -m black .
-
+install:        ## Python environment from the lock file (needs uv)
+	uv sync
+check: lint test
+lint:
+	uv run ruff check .
+	uv run ruff format --check .
 test:
-	$(PYTHON) -m pytest -q
-
-smoke:
-	$(PYTHON) scripts/smoke_api.py
-
-run-api:
-	$(PYTHON) app/run.py --reload
-
-run-cli:
-	$(PYTHON) -m app.cli --bedrooms 3 --bathrooms 2.0 --sqft_living 1910 --sqft_lot 7600 --floors 1.5 --sqft_above 1560 --yr_built 1975 --zipcode 98065 --lat 47.5724 --long -122.2300 --sqft_living15 1840 --sqft_lot15 7620
-
-.PHONY: install format test smoke run-api run-cli
+	uv run pytest
+	npm test
+tune:           ## search parameters, about 15 minutes
+	uv run python -m valuation.training --tune
+train:          ## evaluate, check quality gates, export models/ and refresh golden.json
+	uv run python -m valuation.training
+	uv run python -m tests.make_golden
+golden:
+	uv run python -m tests.make_golden
+serve:          ## Python service on http://127.0.0.1:8000
+	uv run uvicorn valuation.server:app --reload
+serve-node:     ## the Vercel functions on http://127.0.0.1:3000
+	npm run dev
+docker:
+	docker build -t property-valuation .

@@ -1,15 +1,10 @@
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.git/
-.gitignore
-.env
-.venv/
-venv/
-.pytest_cache/
-.ipynb_checkpoints/
-*.ipynb
-*.log
-images/
-data/
+# Allow only what the image copies.
+*
+!pyproject.toml
+!uv.lock
+!vercel.json
+!shared
+!models
+!public
+!valuation
+**/__pycache__

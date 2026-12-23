@@ -1,0 +1,39 @@
+{
+  "base": {
+    "zipcode": 98052, "bedrooms": 4, "bathrooms": 2.5, "sqft_living": 2400, "sqft_lot": 8000,
+    "floors": 2, "yr_built": 1995, "lat": 47.68, "long": -122.12
+  },
+  "cases": [
+    {"name": "minimal request", "set": {}, "fields": []},
+    {"name": "no coordinates", "set": {"lat": null, "long": null}, "fields": []},
+    {"name": "matching above-ground area", "set": {"sqft_basement": 400, "sqft_above": 2000}, "fields": []},
+    {"name": "whole number written as a decimal", "raw": "{\"zipcode\":98052.0,\"bedrooms\":4.0,\"bathrooms\":2.5,\"sqft_living\":2400,\"sqft_lot\":8000,\"floors\":2,\"yr_built\":1995}", "fields": []},
+    {"name": "sold before completion", "set": {"yr_built": 2015, "sale_year": 2014, "sale_quarter": 4}, "fields": []},
+    {"name": "missing required field", "set": {"bedrooms": null}, "fields": ["bedrooms"]},
+    {"name": "several problems at once", "set": {"bedrooms": 99, "grade": 0, "sqft_lot": "big"}, "fields": ["bedrooms", "sqft_lot", "grade"]},
+    {"name": "text that is not a number", "set": {"sqft_living": "abc"}, "fields": ["sqft_living"]},
+    {"name": "number sent as text", "set": {"bedrooms": "3"}, "fields": ["bedrooms"]},
+    {"name": "boolean", "set": {"bedrooms": true}, "fields": ["bedrooms"]},
+    {"name": "list", "set": {"lat": [47.6]}, "fields": ["lat"]},
+    {"name": "object", "set": {"grade": {"a": 1}}, "fields": ["grade"]},
+    {"name": "fractional bedrooms", "set": {"bedrooms": 2.7}, "fields": ["bedrooms"]},
+    {"name": "number too large for a float", "raw": "{\"zipcode\":98052,\"bedrooms\":1e999,\"bathrooms\":2.5,\"sqft_living\":2400,\"sqft_lot\":8000,\"floors\":2,\"yr_built\":1995}", "fields": ["bedrooms"]},
+    {"name": "misspelled field", "set": {"sqft_livng": 2400}, "fields": ["sqft_livng"]},
+    {"name": "inherited property name", "set": {"constructor": 1}, "fields": ["constructor"]},
+    {"name": "North Pole", "set": {"lat": 90, "long": 180}, "fields": ["lat", "long"]},
+    {"name": "coordinates in another ZIP", "set": {"lat": 47.2, "long": -122.0}, "fields": ["lat"]},
+    {"name": "latitude without longitude", "set": {"long": null}, "fields": ["long"]},
+    {"name": "longitude without latitude", "set": {"lat": null}, "fields": ["lat"]},
+    {"name": "New York ZIP", "set": {"zipcode": 10001}, "fields": ["zipcode"]},
+    {"name": "unknown King County ZIP", "set": {"zipcode": 98100}, "fields": ["zipcode"]},
+    {"name": "basement larger than the home", "set": {"sqft_basement": 2400}, "fields": ["sqft_basement"]},
+    {"name": "areas do not add up", "set": {"sqft_above": 1000}, "fields": ["sqft_above"]},
+    {"name": "sale after the data ends", "set": {"sale_quarter": 3}, "fields": ["sale_quarter"]},
+    {"name": "sale before the data starts", "set": {"sale_year": 2014, "sale_quarter": 1}, "fields": ["sale_quarter"]},
+    {"name": "sale year far away", "set": {"sale_year": 9999}, "fields": ["sale_year"]},
+    {"name": "renovated before it was built", "set": {"yr_renovated": 1950}, "fields": ["yr_renovated"]},
+    {"name": "not an object: list", "raw": "[1]", "fields": [null]},
+    {"name": "not an object: null", "raw": "null", "fields": [null]},
+    {"name": "not an object: text", "raw": "\"home\"", "fields": [null]}
+  ]
+}

@@ -1,9 +1,9 @@
 "use strict";
-/** Vercel serverless function: GET /api/health (also aliased to /health). */
-module.exports = (req, res) => {
-  if (req.method !== "GET" && req.method !== "HEAD") {
-    res.status(404).json({ error: "Not Found" });
-    return;
-  }
-  res.status(200).json({ status: "ok", model: "XGBoost tuned tabular" });
-};
+const { endpoint } = require("../node/http.js");
+const { getScorer } = require("../node/service.js");
+
+// Loading the model here makes this a readiness check, not just "the process is up".
+module.exports = endpoint({ methods: ["GET", "HEAD"] }, () => ({
+  status: "ok",
+  model_version: getScorer().metadata.model_version,
+}));

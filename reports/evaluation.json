@@ -1,0 +1,192 @@
+{
+  "holdout": {
+    "n": 3222,
+    "rmse": 112017,
+    "mae": 64911,
+    "median_ape": 0.087,
+    "within_20pct": 0.8315,
+    "r2": 0.9075,
+    "mean_bias": 1167,
+    "interval_coverage": 0.905
+  },
+  "holdout_zip_only": {
+    "n": 3222,
+    "rmse": 129802,
+    "mae": 72968,
+    "median_ape": 0.097,
+    "within_20pct": 0.7896,
+    "r2": 0.8757,
+    "mean_bias": -5193,
+    "interval_coverage": 0.9016
+  },
+  "cross_validation": {
+    "n": 12887,
+    "rmse": 115096,
+    "mae": 65589,
+    "median_ape": 0.0874,
+    "within_20pct": 0.8212,
+    "r2": 0.8968,
+    "mean_bias": 2592
+  },
+  "zip_held_out": {
+    "n": 12887,
+    "rmse": 133130,
+    "mae": 77416,
+    "median_ape": 0.105,
+    "within_20pct": 0.7577,
+    "r2": 0.8619,
+    "mean_bias": 4598,
+    "interval_coverage": 0.8556
+  },
+  "later_sales": {
+    "n": 2827,
+    "rmse": 121200,
+    "mae": 74251,
+    "median_ape": 0.1058,
+    "within_20pct": 0.809,
+    "r2": 0.8827,
+    "mean_bias": -27877,
+    "interval_coverage": 0.8829,
+    "trained_before": "20150301"
+  },
+  "baseline_zip_median_rate": {
+    "n": 3222,
+    "rmse": 175336,
+    "mae": 103067,
+    "median_ape": 0.1481,
+    "within_20pct": 0.6251,
+    "r2": 0.7733,
+    "mean_bias": -3429
+  },
+  "holdout_segments": {
+    "price_quartile": {
+      "lowest": {
+        "n": 807,
+        "rmse": 55688,
+        "mae": 37201,
+        "median_ape": 0.0984,
+        "within_20pct": 0.7608,
+        "r2": -0.4999,
+        "mean_bias": 19453
+      },
+      "second": {
+        "n": 804,
+        "rmse": 61723,
+        "mae": 43439,
+        "median_ape": 0.083,
+        "within_20pct": 0.8644,
+        "r2": -1.6691,
+        "mean_bias": 12645
+      },
+      "third": {
+        "n": 805,
+        "rmse": 73592,
+        "mae": 53738,
+        "median_ape": 0.0781,
+        "within_20pct": 0.8783,
+        "r2": -0.9736,
+        "mean_bias": 7958
+      },
+      "highest": {
+        "n": 806,
+        "rmse": 194540,
+        "mae": 125235,
+        "median_ape": 0.0954,
+        "within_20pct": 0.8226,
+        "r2": 0.8337,
+        "mean_bias": -35373
+      }
+    },
+    "waterfront": {
+      "no": {
+        "n": 3201,
+        "rmse": 107374,
+        "mae": 63260,
+        "median_ape": 0.0867,
+        "within_20pct": 0.8322,
+        "r2": 0.8999,
+        "mean_bias": 2798
+      },
+      "yes": {
+        "n": 21,
+        "rmse": 409642,
+        "mae": 316554,
+        "median_ape": 0.1525,
+        "within_20pct": 0.7143,
+        "r2": 0.8043,
+        "mean_bias": -247392
+      }
+    },
+    "grade": {
+      "1-6": {
+        "n": 334,
+        "rmse": 70731,
+        "mae": 50010,
+        "median_ape": 0.1143,
+        "within_20pct": 0.6856,
+        "r2": 0.631,
+        "mean_bias": 3790
+      },
+      "7-8": {
+        "n": 2294,
+        "rmse": 82326,
+        "mae": 51423,
+        "median_ape": 0.083,
+        "within_20pct": 0.8601,
+        "r2": 0.8415,
+        "mean_bias": -2382
+      },
+      "9-10": {
+        "n": 534,
+        "rmse": 173347,
+        "mae": 113511,
+        "median_ape": 0.0907,
+        "within_20pct": 0.7996,
+        "r2": 0.8221,
+        "mean_bias": 17328
+      },
+      "11-13": {
+        "n": 60,
+        "rmse": 345547,
+        "mae": 231046,
+        "median_ape": 0.1008,
+        "within_20pct": 0.8333,
+        "r2": 0.8382,
+        "mean_bias": -21576
+      }
+    },
+    "condition": {
+      "1-2": {
+        "n": 35,
+        "rmse": 102694,
+        "mae": 79010,
+        "median_ape": 0.2216,
+        "within_20pct": 0.4,
+        "r2": 0.5784,
+        "mean_bias": 14089
+      },
+      "3": {
+        "n": 2044,
+        "rmse": 113959,
+        "mae": 64411,
+        "median_ape": 0.0857,
+        "within_20pct": 0.8381,
+        "r2": 0.9076,
+        "mean_bias": 1997
+      },
+      "4-5": {
+        "n": 1143,
+        "rmse": 108741,
+        "mae": 65374,
+        "median_ape": 0.0878,
+        "within_20pct": 0.8329,
+        "r2": 0.9083,
+        "mean_bias": -713
+      }
+    }
+  },
+  "holdout_coverage_by_waterfront": {
+    "no": 0.9047,
+    "yes": 0.9524
+  }
+}
