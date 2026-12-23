@@ -25,7 +25,7 @@ openpyxl>=3.1
 
 # --- Data acquisition (Mapbox tile downloads for satellite research) ---
 requests>=2.31
-python-dotenv>=1.0
+python-dotenv>=1.2.4
 
 # --- Notebooks ---
 jupyter>=1.0
