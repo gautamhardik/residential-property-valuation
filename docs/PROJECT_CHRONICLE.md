@@ -1,6 +1,6 @@
 # Project Chronicle — Maquette (Residential Property Valuation)
 
-> **Last updated:** 2026-12-24 · **Status:** version 2.0.0, with the redesigned page, demo video and new README, in [pull request 1](https://github.com/gautamhardik/residential-property-valuation/pull/1) live since 2026-12-24 (`b524b9d` on `main`) · **Headline result:** holdout median error 8.7%, R² 0.907; unseen ZIPs 10.5% (version 1: 15.8%)
+> **Last updated:** 2026-12-24 · **Status:** version 2.0.0, with the redesigned page, demo video and new README, in [pull request 1](https://github.com/gautamhardik/residential-property-valuation/pull/1) live since 2026-12-24 as Maquette (`2ce48f8` on `main`) · **Headline result:** holdout median error 8.7%, R² 0.907; unseen ZIPs 10.5% (version 1: 15.8%)
 > **Upstream:** https://github.com/gautamhardik/residential-property-valuation, cloned at `1ec607d`
 
 ## 0. Briefing (read this first)
@@ -105,7 +105,7 @@ An earlier entry gave 103,970 and 104,969 for B0 and B1. Those runs kept the 33-
 - A second reviewer found faults that the author's own tests were shaped to miss.
 
 ## 11. Known Issues & Uncertainties
-- **The public address is set by hand.** `propertyvaluationbyhardik.vercel.app` points at the build `propertyvaluationbyhardik-lkpzfr49k-hahardik` (`b524b9d`). After a release, move it with `vercel alias set <new build address> propertyvaluationbyhardik.vercel.app`, or fix it for good with §2, item 1. To go back to version 1: the same command with `propertyvaluationbyhardik-jz55fj3rc-hahardik.vercel.app`.
+- **The public address is set by hand.** `propertyvaluationbyhardik.vercel.app` points at the build `propertyvaluationbyhardik-p7tw4kjyk-hahardik` (`2ce48f8`). After a release, move it with `vercel alias set <new build address> propertyvaluationbyhardik.vercel.app`, or fix it for good with §2, item 1. To go back to version 1: the same command with `propertyvaluationbyhardik-jz55fj3rc-hahardik.vercel.app`.
 - Redesign, smoothness: 61 frames per second over 2 s in a headless browser at 1360 × 850 on the development PC (2026-12-24). Slower computers and phones are not measured.
 - Redesign, not verified: Firefox, Safari, a real phone, and a real screen reader. Reduced motion, no WebGL, window widths from 320 to 2560 px, printing, and the Python server in a browser were checked on 2026-12-24.
 - The page now downloads about 750 KB of three.js (about 187 KB with gzip, measured with `gzip -9`).
@@ -129,7 +129,7 @@ On Windows, background processes can be throttled heavily (seen here as 10–20�
 - **Changes:** on branch `maquette`: `~` `public/index.html` (name, tagline, title, link-preview tags, About text), `public/styles.css`, `public/app.js`, `public/scene.js` (nameplate on the plinth), `public/favicon.svg`, `valuation/server.py` (API title), `node/dev-server.js`, both server tests, `README.md`, `docs/images/seasons.webp`; `+` `public/og.jpg`, `docs/images/banner.webp`.
 - **Results:** 16 browser checks pass on the Node server; layouts checked from 320 to 1360 px; 75 Python tests and the 5 Node API tests pass, and `ruff` is clean. `docs/demo.mp4` was recorded again: 66.7 s, 1920 × 1080, 60 fps, 15.9 MB, −16.0 LUFS, peak −1.8 dBFS. It opens and closes on the logo, with two new spoken lines in the same synthetic voice; a transcription matches the script except for one small word. The preview in the README was cut again from it.
 - **Problem:** free memory fell to 0.7 GB while three render parts and the voice model ran at once, next to a voice job of another project. Both were stopped. Rule: one render or one voice job at a time.
-- **Release:** approved by the owner; merged through a pull request from `maquette`, after which the public address is moved to the new build (§11).
+- **Release:** approved by the owner; merged as `2ce48f8` ([pull request 11](https://github.com/gautamhardik/residential-property-valuation/pull/11)), all 7 CI jobs pass on `main`, and the public address was moved to the new build. The live site passes the 16 browser checks and shows the new name. The first two `vercel alias set` runs hung and changed nothing; the third worked.
 - **Next:** §2.
 
 ### S-2026-12-24b — Merge to main
