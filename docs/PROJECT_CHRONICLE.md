@@ -122,6 +122,10 @@ An earlier entry gave 103,970 and 104,969 for B0 and B1. Those runs kept the 33-
 On Windows, background processes can be throttled heavily (seen here as 10–20× slower). That is the operating system, not the code.
 
 ## 13. Session Log (newest first)
+### S-2026-12-24d — GitHub page
+- **Changes:** the owner replaced the README's animated preview with the uploaded demo video (`ec78e48`). On GitHub, the repository description, website and topics now describe Maquette (they described the satellite imagery work). The merged branches `maquette`, `redesign` and `version-2` were deleted, and the images in pull requests 1 and 11 now load from `main`.
+- **Next:** §2. Dependabot pull requests 2 to 10 are open and not reviewed.
+
 ### S-2026-12-24c — Branding: Maquette
 - **Intent:** give the app a name and carry the brand through the app, the README and the demo video.
 - **Decision (owner):** the name Maquette, chosen from Maquette, Model Home and Eavesight. Web searches found no property app called Maquette; a 2021 video game has the name. No trademark check was made.
