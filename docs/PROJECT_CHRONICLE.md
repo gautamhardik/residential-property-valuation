@@ -1,9 +1,10 @@
-# Project Chronicle — Residential Property Valuation
+# Project Chronicle — Maquette (Residential Property Valuation)
 
 > **Last updated:** 2026-12-24 · **Status:** version 2.0.0, with the redesigned page, demo video and new README, in [pull request 1](https://github.com/gautamhardik/residential-property-valuation/pull/1) live since 2026-12-24 (`b524b9d` on `main`) · **Headline result:** holdout median error 8.7%, R² 0.907; unseen ZIPs 10.5% (version 1: 15.8%)
 > **Upstream:** https://github.com/gautamhardik/residential-property-valuation, cloned at `1ec607d`
 
 ## 0. Briefing (read this first)
+- **Name:** the app is called **Maquette**, tagline "Every price, to scale." The repository and the web address keep their old names.
 - **Task:** estimate King County, WA sale prices (May 2014 – May 2015) with a range and an explanation, as a web page and API.
 - **Where we are:** version 1 was audited and rebuilt as 2.0.0, with a redesigned page: a light full-screen configurator around a 3D scale model of the home. It is merged to `main` and live at https://propertyvaluationbyhardik.vercel.app. That address does not follow new releases by itself (§11).
 - **What the system is:** our validation, features, training and two serving stacks (Python, Node) around the XGBoost library; our page and 3D scene on the three.js library.
@@ -52,7 +53,7 @@
 | Golden cases | `tests/fixtures/golden.json` | current |
 | Audit, model card | `docs/AUDIT.md`, `docs/MODEL_CARD.md` | current |
 | README figures | `docs/images/`: `demo.webp` (cut from the demo video), `seasons.webp`, `architecture.svg`, `accuracy.svg` (drawn by `docs/make_chart.py`, which `make train` runs) | current; `docs/screenshot.jpg` was removed, nothing used it |
-| Demo video | `docs/demo.mp4` (61 s, captions, narration, music) | current, second redesign. Voice: synthetic, Chatterbox Turbo by Resemble AI (MIT), stock voice. Music: original, synthesised for this video |
+| Demo video | `docs/demo.mp4` (67 s, branded opening and closing, captions, narration, music) | current, second redesign. Voice: synthetic, Chatterbox Turbo by Resemble AI (MIT), stock voice. Music: original, synthesised for this video |
 | three.js r184 | `public/vendor/three.module.min.js` (364,998 bytes), `three.core.min.js` (384,222 bytes), `three.LICENSE.txt` | from the npm package `three@0.184.0`, byte-identical (`cmp`); `.gitattributes` marks the folder `-text` |
 | Version 1 and imagery research | `research/` | frozen archive |
 
@@ -121,6 +122,16 @@ An earlier entry gave 103,970 and 104,969 for B0 and B1. Those runs kept the 33-
 On Windows, background processes can be throttled heavily (seen here as 10–20× slower). That is the operating system, not the code.
 
 ## 13. Session Log (newest first)
+### S-2026-12-24c — Branding: Maquette
+- **Intent:** give the app a name and carry the brand through the app, the README and the demo video.
+- **Decision (owner):** the name Maquette, chosen from Maquette, Model Home and Eavesight. Web searches found no property app called Maquette; a 2021 video game has the name. No trademark check was made.
+- **Brand:** the mark is an M made of two gabled roofs on a plinth with one lit window; green `#1f4d3a`, orange `#e08a3c`; Fraunces for the name.
+- **Changes:** on branch `maquette`: `~` `public/index.html` (name, tagline, title, link-preview tags, About text), `public/styles.css`, `public/app.js`, `public/scene.js` (nameplate on the plinth), `public/favicon.svg`, `valuation/server.py` (API title), `node/dev-server.js`, both server tests, `README.md`, `docs/images/seasons.webp`; `+` `public/og.jpg`, `docs/images/banner.webp`.
+- **Results:** 16 browser checks pass on the Node server; layouts checked from 320 to 1360 px; 75 Python tests and the 5 Node API tests pass, and `ruff` is clean. `docs/demo.mp4` was recorded again: 66.7 s, 1920 × 1080, 60 fps, 15.9 MB, −16.0 LUFS, peak −1.8 dBFS. It opens and closes on the logo, with two new spoken lines in the same synthetic voice; a transcription matches the script except for one small word. The preview in the README was cut again from it.
+- **Problem:** free memory fell to 0.7 GB while three render parts and the voice model ran at once, next to a voice job of another project. Both were stopped. Rule: one render or one voice job at a time.
+- **Release:** approved by the owner; merged through a pull request from `maquette`, after which the public address is moved to the new build (§11).
+- **Next:** §2.
+
 ### S-2026-12-24b — Merge to main
 - **Intent:** merge pull request 1 and make version 2 public.
 - **Results:** merged as `b524b9d`; all 7 CI jobs pass on `main`. The production build answers correctly (page, 3D scene, metadata, README example price, 422 for a bad value, data files not served).

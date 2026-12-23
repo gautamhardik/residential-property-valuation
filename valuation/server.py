@@ -125,7 +125,7 @@ def create_app(rate_limit: int | None = None) -> FastAPI:
         app.state.valuator = Valuator()
         yield
 
-    app = FastAPI(title="Residential Property Valuation", version=__version__, lifespan=lifespan)
+    app = FastAPI(title="Maquette", version=__version__, lifespan=lifespan)
 
     app.add_middleware(GZipMiddleware, minimum_size=2048)
 

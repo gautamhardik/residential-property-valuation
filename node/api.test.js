@@ -58,7 +58,7 @@ test("health, metadata and the page are served", async () => {
   assert.equal(metadata.zip_codes.length, 70);
   assert.equal(metadata.zip_table, undefined);
   const scripts = ["/app.js", "/scene.js", "/vendor/three.module.min.js", "/vendor/three.core.min.js"];
-  for (const path of ["/", "/styles.css", "/favicon.svg", "/vendor/three.LICENSE.txt", ...scripts]) {
+  for (const path of ["/", "/styles.css", "/favicon.svg", "/og.jpg", "/vendor/three.LICENSE.txt", ...scripts]) {
     const response = await fetch(origin + path);
     assert.equal(response.status, 200);
     if (scripts.includes(path)) assert.match(response.headers.get("content-type"), /^text\/javascript/);

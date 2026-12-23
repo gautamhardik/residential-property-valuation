@@ -1,8 +1,12 @@
 <div align="center">
 
-# Residential Property Valuation
+<img src="docs/images/banner.webp" width="100%" alt="Maquette. Every price, to scale. King County home prices, 2014–15. Beside the name, a scale model of a waterfront home">
+
+# Maquette
 
 **Describe a home. Watch it take shape. See what it would have sold for, and why.**
+
+*A maquette is the small scale model an architect makes before the real thing.*
 
 [![CI](https://github.com/gautamhardik/residential-property-valuation/actions/workflows/ci.yml/badge.svg)](https://github.com/gautamhardik/residential-property-valuation/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-1f4d3a?logo=python&logoColor=white)
@@ -16,7 +20,7 @@
 [API](#api) &nbsp;·&nbsp;
 [Model card](docs/MODEL_CARD.md)
 
-<a href="docs/demo.mp4"><img src="docs/images/demo.webp" width="920" alt="Animated preview: a 3D model of a home changes as the form is filled in, then an estimated price, a likely range and the reasons appear, and the season changes with the sale date"></a>
+<a href="docs/demo.mp4"><img src="docs/images/demo.webp" width="920" alt="Animated preview: the Maquette logo, then a 3D model of a home changes as the form is filled in, then an estimated price, a likely range and the reasons appear, and the season changes with the sale date"></a>
 
 </div>
 
@@ -25,7 +29,7 @@
 > County, Washington sales between May 2014 and May 2015. This is a demonstration,
 > not an appraisal. Do not use it for lending, insurance, tax or purchase decisions.
 
-## What you get
+## What Maquette does
 
 | Feature | What it means |
 |---|---|
@@ -223,4 +227,5 @@ Training refuses to export a model that misses its accuracy or coverage gates.
   and [three.js](https://threejs.org) r184 (MIT, copied unchanged into `public/vendor/`).
 - **Demo video:** original music; the voice is synthetic
   ([Chatterbox](https://github.com/resemble-ai/chatterbox), MIT).
+- **Name and logo:** made for this project. The name has not been checked as a trademark.
 - **Licence:** none has been chosen yet, so no rights to reuse this code are granted.
