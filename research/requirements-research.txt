@@ -30,4 +30,4 @@ python-dotenv>=1.0
 # --- Notebooks ---
 jupyter>=1.0
 ipykernel>=6
-nbformat>=5
+nbformat>=5.11.1
